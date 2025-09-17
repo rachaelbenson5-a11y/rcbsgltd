@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCB SG Consultancy LTD</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="RCB-favicon.png">
+    <meta name="description" content="Expert safeguarding consultancy, training, and leadership development for healthcare professionals and organisations. Led by Rachael Benson with over 25 years NHS experience.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #d4a5a5 0%, #b08888 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 70px;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav-content a {
+            color: #b08888;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content a:hover {
+            background: #d4a5a5;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(212, 165, 165, 0.8), rgba(176, 136, 136, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            color: white;
+            padding: 200px 0 100px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #e6b3b3;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #faf9f9;
+        }
+
+        .company-overview {
+            text-align: center;
+            margin-bottom: 4rem; /* ⬅️ add gap between the box and About section */
+        }
+
+        .company-overview h2 {
+            font-size: 2.5rem;
+            color: #b08888;
+            margin-bottom: 2rem;
+        }
+
+        .company-description {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            background: white;
+            padding: 3rem 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            margin-bottom: 4rem; /* add space below the whole box */
+        }
+
+        /* Expandable More Info Section */
+        .more-info-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #b08888;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+
+        .more-info-toggle:hover {
+            background: #f8f8f8;
+            color: #d4a5a5;
+        }
+
+        .more-info-toggle i {
+            transition: transform 0.3s ease;
+        }
+
+        .more-info-toggle.expanded i {
+            transform: rotate(180deg);
+        }
+
+        
+        .more-info-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease-out;
+            padding: 0;
+            margin-top: 0;
+            border-top: 1px solid #f0f0f0; /* divider line */
+        }
+
+
+        .more-info-content.expanded {
+            max-height: 1000px;
+            padding: 1rem 0 0; /* content appears above button */
+        }
+
+        .more-info-content.expanded {
+            max-height: 1000px;
+            padding: 1rem 0 0; /* smooth expansion */
+            border-top: 1px solid #f0f0f0; /* divider line */
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .profile-placeholder {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #d4a5a5, #e6b3b3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #b08888;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .credential {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #b08888;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #b08888;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #e6b3b3;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #b08888;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #b08888;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-features li {
+            padding: 0.3rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-features li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #d4a5a5;
+            font-weight: bold;
+        }
+
+        /* Specializations */
+        .specializations {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #faf9f9 0%, #f5f2f2 100%);
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .spec-card i {
+            font-size: 3rem;
+            color: #e6b3b3;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 60px 0;
+            background: #d4a5a5;
+            color: white;
+        }
+
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            justify-content: center;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #f0d6d6;
+            width: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: #b08888;
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f0d6d6;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.3rem 0;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #f0d6d6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .company-description {
+                padding: 2rem 2rem 1.5rem;
+                font-size: 1.1rem;
+            }
+
+            .more-info-content {
+                padding: 0 2rem;
+            }
+
+            .more-info-content.expanded {
+                padding: 1rem 2rem 1.5rem;
+            }
+
+            .contact-content {
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-content {
+                gap: 1rem;
+            }
+
+            .nav-content a {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 140px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(230, 179, 179, 0.2);
+            z-index: 1000;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: #e6b3b3;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Additional styles for active navigation */
+        .nav-content a.active {
+            background: #d4a5a5;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Improved mobile navigation */
+        @media (max-width: 768px) {
+            .nav-content {
+                padding: 0 1rem;
+            }
+            
+            .hero {
+                padding: 180px 0 80px;
+            }
+            
+            .profile-placeholder {
+                width: 200px;
+                height: 200px;
+                font-size: 3rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .spec-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .scroll-indicator,
+            header,
+            nav,
+            .cta-buttons {
+                display: none;
+            }
+            
+            .hero {
+                background: white;
+                color: #333;
+                padding: 2rem 0;
+            }
+            
+            .service-card,
+            .spec-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">RCB SG Consultancy LTD</div>
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 07732131370</span>
+                    <span><i class="fas fa-envelope"></i> rcbsgconsultancyltd@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#training">Training</a>
+                <a href="#supervision">Supervision</a>
+                <a href="#governance">Governance</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+     <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>RCB SG Consultancy LTD</h1>
+                <div class="tagline">"Safeguarding People. Supporting Practice. Strengthening Systems."</div>
+                <p>Empowering healthcare professionals and organisations to lead with confidence in safeguarding. Through expert consultancy, restorative supervision, and leadership development, we help create safe, compassionate environments where everyone is equipped to protect those at risk.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-calendar-plus"></i> Free Consultation
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        <i class="fas fa-arrow-right"></i> Our Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <!-- Company Overview -->
+            <div class="company-overview">
+                <h2>About Our Company</h2>
+                <div class="company-description">
+                    <p><strong>RCB SG Consultancy LTD</strong> is a specialist safeguarding and leadership consultancy dedicated to
+supporting healthcare professionals and organisations to create safe, compassionate, and high-
+performing environments. Founded by Rachael Benson, a safeguarding and healthcare leadership
+specialist with over 25 years of frontline, strategic, and multi-agency experience – the consultancy is
+built on a deep commitment to protecting and empowering others.</p>
+                    
+                    <div class="more-info-content" id="moreInfoContent">
+                                        <p><strong>Rachael's journey from nursing and health visiting to senior safeguarding roles across NHS and multi-
+agency settings has shaped a practice rooted in compassion, integrity, and excellence.</strong> With a strong
+foundation in clinical practice, strategic safeguarding, and leadership development, RCB SG
+Consultancy LTD delivers expert support in safeguarding training, restorative supervision, coaching,
+governance, and system-wide improvement.</p>
+
+                                        <p>What sets the consultancy apart is its unique blend of clinical insight, leadership expertise, and a
+                    personal dedication to developing confident, reflective leaders. Whether working with NHS Trusts,
+                    care providers, local authorities, or individual professionals, RCB SG Consultancy provides tailored,
+                    evidence-based solutions that strengthen safeguarding systems, prioritise staff wellbeing, and
+                    support those most at risk.</p>
+                                    </div>
+
+                <div class="more-info-toggle" id="moreInfoToggle">
+                    <span>More Information</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <!-- About Rachael -->
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-placeholder">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Rachael Benson</h3>
+                    <p><strong>Safeguarding & Healthcare Leadership Specialist</strong></p>
+                </div>
+                <div class="about-text">
+                    <h2>About Rachael</h2>
+                    <p>Hi, I’m Rachael Benson, a safeguarding and healthcare leadership specialist with over 25 years of experience across NHS provider and commissioning settings. I have held a number of senior roles in both adult and children’s safeguarding, bringing strategic insight, operational expertise, and a strong commitment to promoting safe, high-quality care.</p>
+                    
+                    <p>Hi, I’m Rachael Benson, a safeguarding and healthcare leadership specialist with over 25 years of experience across NHS provider and commissioning settings. I have held a number of senior roles in both adult and children’s safeguarding, bringing strategic insight, operational expertise, and a strong commitment to promoting safe, high-quality care.</p>
+                    
+                    <p>As a Registered Nurse, Health Visitor, and Professional Nurse Advocate, I've led safeguarding governance, policy development, and restorative supervision across mental health, community, and acute care, working with multi-agency partners.</p>
+                    
+                    <p>My consultancy is built on the belief that safeguarding is more than compliance—it's a culture. I work with individuals and organisations to build safer systems, confident leaders, and resilient teams. Whether you're a healthcare provider, educator, or aspiring leader, I offer tailored support to help you embed excellence, compassion, and accountability into every layer of practice.</p>
+                    
+                    <div class="credentials">
+                        <span class="credential">Registered Nurse</span>
+                        <span class="credential">Health Visitor</span>
+                        <span class="credential">Professional Nurse Advocate</span>
+                        <span class="credential">20+ Years NHS Experience</span>
+                        <span class="credential">Multi-Agency Specialist</span>
+                    </div>
+                </div>
+                <a href="https://www.amazon.com/stores/Rachael-Benson/author/B0FPTMJD2G?ref=ap_rdr&isDramIntegrated=true&shoppingPortalEnabled=true" target="_blank" class="btn btn-primary" style="margin-top: 2rem; display: inline-block;">
+                    <i class="fas fa-book"></i> Explore Rachael's E-Books
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive safeguarding solutions tailored to your organisation's needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Training & Development</h3>
+                    <p>Comprehensive safeguarding training programmes aligned with national competencies and best practice guidance.</p>
+                    <ul class="service-features">
+                        <li>Core Safeguarding Training (Levels 1-4)</li>
+                        <li>Refresher Training Sessions</li>
+                        <li>Topic-Specific Workshops</li>
+                        <li>Leadership in Safeguarding</li>
+                        <li>Unconscious Bias Training</li>
+                        <li>Cultural Competence & Intersectionality</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Supervision & Support</h3>
+                    <p>High-quality, restorative supervision that nurtures resilience and enhances reflective practice.</p>
+                    <ul class="service-features">
+                        <li>Restorative Clinical Supervision</li>
+                        <li>Safeguarding Supervision (Adults & Children)</li>
+                        <li>Professional Nurse Advocate Sessions</li>
+                        <li>Individual and Group Sessions</li>
+                        <li>Wellbeing Support</li>
+                        <li>Reflective Practice Development</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Governance & Policy</h3>
+                    <p>Expert policy development and governance audits to ensure compliance and best practice implementation.</p>
+                    <ul class="service-features">
+                        <li>Policy Review & Development</li>
+                        <li>Safeguarding Governance Audits</li>
+                        <li>Topic-Specific Audits</li>
+                        <li>CQC Compliance Support</li>
+                        <li>Risk Management</li>
+                        <li>Documentation Review</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Coaching & Leadership</h3>
+                    <p>Empowering professionals through bespoke coaching and leadership development programmes.</p>
+                    <ul class="service-features">
+                        <li>Individual & Group Coaching</li>
+                        <li>Leadership Coaching</li>
+                        <li>Interview Coaching</li>
+                        <li>Team Facilitation</li>
+                        <li>Workshop Facilitation</li>
+                        <li>Team Away Days</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Statutory Reviews</h3>
+                    <p>Specialist expertise in authoring high-quality, trauma-informed safeguarding reviews.</p>
+                    <ul class="service-features">
+                        <li>Domestic Abuse Related Death Reviews (DARDRs)</li>
+                        <li>Child Safeguarding Practice Reviews (CSPRs)</li>
+                        <li>Safeguarding Adult Reviews (SARs)</li>
+                        <li>Victim & Family-Centred Approach</li>
+                        <li>Multi-Agency Collaboration</li>
+                        <li>Trauma-Informed Practice</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Freedom to Speak Up</h3>
+                    <p>Creating psychologically safe cultures where staff feel safe, heard, and supported to speak up.</p>
+                    <ul class="service-features">
+                        <li>Policy Development & Review</li>
+                        <li>Leadership Coaching</li>
+                        <li>Psychological Safety Culture</li>
+                        <li>Staff Engagement Support</li>
+                        <li>CQC Compliance</li>
+                        <li>Organisational Culture Change</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specializations -->
+    <section class="specializations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Specializations</h2>
+                <p>Expert knowledge in critical safeguarding areas</p>
+            </div>
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Domestic Abuse Training</h3>
+                    <p>Including coercive control, trauma-informed responses, and comprehensive support strategies.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Supervision Skills</h3>
+                    <p>Supervision skills training for fostering professional growth, ensuring accountability, and creating a safe, supportive space for reflection and development.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Difficult Conversations</h3>
+                    <p>Building skills to navigate challenging discussions with clarity, empathy, and confidence.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Supporting Learning</h3>
+                    <p>Supporting learning in an organisations, embedding insights from incidents into everyday practice to drive continuous improvement, strengthen safeguarding, and prevent future harm.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Professional Boundaries</h3>
+                    <p>Maintaining appropriate professional relationships and ethical practice.</p>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Effective Record Keeping</h3>
+                    <p>Legal, ethical, and practical considerations for comprehensive documentation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content" style="text-align: center;">
+                <h2>Contact</h2>
+                <div class="contact-details" style="justify-content: center; max-width: 600px; margin: 0 auto;">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>07732131370</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>rcbsgconsultancyltd@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Training & Development</a></li>
+                        <li><a href="#services">Supervision & Support</a></li>
+                        <li><a href="#services">Governance & Policy</a></li>
+                        <li><a href="#services">Coaching & Leadership</a></li>
+                        <li><a href="#services">Statutory Reviews</a></li>
+                        <li><a href="#services">Freedom to Speak Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Training Levels</h4>
+                    <ul>
+                        <li><a href="#training">Level 1-2: Foundation</a></li>
+                        <li><a href="#training">Level 3: Professional</a></li>
+                        <li><a href="#training">Level 4: Leadership</a></li>
+                        <li><a href="#training">Refresher Training</a></li>
+                        <li><a href="#training">Topic-Specific Workshops</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Specializations</h4>
+                    <ul>
+                        <li><a href="#services">Domestic Abuse</a></li>
+                        <li><a href="#services">Extra-Familial Harm</a></li>
+                        <li><a href="#services">Mental Capacity</a></li>
+                        <li><a href="#services">Professional Boundaries</a></li>
+                        <li><a href="#services">Cultural Competence</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 07732131370</li>
+                        <li><i class="fas fa-envelope"></i> rcbsgconsultancyltd@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nationwide Service</li>
+                        <li><i class="fas fa-clock"></i> Free Consultation Available</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RCB SG Consultancy LTD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // More Information Toggle Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const moreInfoToggle = document.getElementById('moreInfoToggle');
+        const moreInfoContent = document.getElementById('moreInfoContent');
+
+        moreInfoToggle.addEventListener('click', function() {
+            moreInfoToggle.classList.toggle('expanded');
+            moreInfoContent.classList.toggle('expanded');
+            
+            const span = moreInfoToggle.querySelector('span');
+            if (moreInfoContent.classList.contains('expanded')) {
+                span.textContent = 'Less Information';
+            } else {
+                span.textContent = 'More Information';
+            }
+        });
+    });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-content a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
